@@ -34,7 +34,7 @@ Each feature is `router → controller → service` plus a `*.schema.ts`. Contro
 
 Schemas to reuse or extend:
 
-- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status filter and pagination), `mediaIdParamsSchema`. `titleSchema` is private to the file; export it when another file needs it.
+- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status filter, rating sort and pagination), `mediaIdParamsSchema`. `titleSchema` is private to the file; export it when another file needs it.
 - `src/auth/auth.schema.ts`: `registerSchema`, `loginSchema`. `emailSchema` is private to the file.
 - Derive input types with `z.infer`. Use `z.strictObject` for bodies so that unknown fields return 400.
 

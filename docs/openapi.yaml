@@ -151,7 +151,12 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns one page of the user's items, newest first. A page past the end has no items.
+        Returns one page of the user's items. A page past the end has no items.
+
+        - Without `sort`, the list is newest first.
+        - With `sort=rating`, the list has only rated items, and the totals count only them. Items with the same rating are newest first.
+        - Only completed items have a rating, so `sort=rating` with the status `planned` or `in_progress` returns an empty list.
+        - `order` without `sort` returns 400, and so does `sort` or `order` sent more than once.
 
         Unknown query parameters are ignored: `?type=book` returns the unfiltered list.
       security:
@@ -162,6 +167,18 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort by rating and return only rated items.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: Highest rating first (`desc`) or lowest first (`asc`). Allowed only together with `sort`; without it, `sort=rating` uses `desc`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           schema:
