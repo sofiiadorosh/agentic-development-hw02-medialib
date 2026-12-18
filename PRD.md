@@ -10,7 +10,7 @@ Each user is one person with their own list. There are no other roles. The proje
 
 - **Account:** register, log in, log out, see the current user.
 - **List:** add, view, edit and delete items.
-- **Browse:** filter by status, page through the list, newest first or sorted by rating.
+- **Browse:** filter by status and type, page through the list, newest first or sorted by rating.
 - **Complete:** mark an item as completed, with a rating if wanted.
 
 There are no other features.

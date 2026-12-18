@@ -153,12 +153,13 @@ paths:
       description: |
         Returns one page of the user's items. A page past the end has no items.
 
+        - `status` and `type` can be combined: the list has only items that match both, and the totals count only them.
         - Without `sort`, the list is newest first.
         - With `sort=rating`, the list has only rated items, and the totals count only them. Items with the same rating are newest first.
         - Only completed items have a rating, so `sort=rating` with the status `planned` or `in_progress` returns an empty list.
-        - `order` without `sort` returns 400, and so does `sort` or `order` sent more than once.
+        - `order` without `sort` returns 400, and so does `type`, `sort` or `order` sent more than once.
 
-        Unknown query parameters are ignored: `?type=book` returns the unfiltered list.
+        Unknown query parameters are ignored: `?title=dune` returns the unfiltered list.
       security:
         - session: []
       parameters:
@@ -167,6 +168,11 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: Return only items of this type.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: Sort by rating and return only rated items.
@@ -481,7 +487,7 @@ components:
           example: 20
         totalItems:
           type: integer
-          description: Number of items on all pages, with the filter applied.
+          description: Number of items on all pages, with the filters applied.
           example: 45
         totalPages:
           type: integer

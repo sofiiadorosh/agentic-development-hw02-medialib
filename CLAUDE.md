@@ -34,7 +34,7 @@ Each feature is `router → controller → service` plus a `*.schema.ts`. Contro
 
 Schemas to reuse or extend:
 
-- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status filter, rating sort and pagination), `mediaIdParamsSchema`. `titleSchema` is private to the file; export it when another file needs it.
+- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status and type filters, rating sort and pagination), `mediaIdParamsSchema`. `titleSchema` is private to the file; export it when another file needs it.
 - `src/auth/auth.schema.ts`: `registerSchema`, `loginSchema`. `emailSchema` is private to the file.
 - Derive input types with `z.infer`. Use `z.strictObject` for bodies so that unknown fields return 400.
 
@@ -45,7 +45,7 @@ Schemas to reuse or extend:
 - **Clearing a rating:** `rating: null` returns 400. In `applyCompletionRule`, an undefined rating means "keep the current one".
 - **Ownership:** put `userId` in the `where` of every media query, writes included. Another user's item returns 404, the same as a missing one.
 - **Concurrent PATCH:** `update` in `src/media/media.service.ts` reads, computes, then writes the full completion state without a transaction, so parallel requests can overwrite each other.
-- **Unknown query parameters** are silently ignored: `?type=book` returns the unfiltered list.
+- **Unknown query parameters** are silently ignored: `?title=dune` returns the unfiltered list.
 - **Prisma errors:** the error handler turns them into 500. Map the expected codes in the service, as the existing code does for `P2002` (409) and `P2025` (404).
 - **Environment:** importing `src/config/env.ts`, directly or through `app.ts`, exits the process when `DATABASE_URL` is missing. Run scripts with `node --env-file=.env`.
 - **Generated client:** `generated/` is git-ignored Prisma output. Change `prisma/schema.prisma` and regenerate.
