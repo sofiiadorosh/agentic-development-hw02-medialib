@@ -54,3 +54,4 @@ Schemas to reuse or extend:
 ## Docs
 
 - `PRD.md`: product features, business rules and open questions. Read it before adding or changing API behaviour, validation limits or the data model. If the task depends on an open question, ask the user.
+- `ROADMAP.md`: planned tasks in priority order. Read it when choosing or starting the next task.
