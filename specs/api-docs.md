@@ -41,7 +41,7 @@ The description states these API behaviours explicitly, because a reader would n
 - A rating can be changed but not removed: `rating: null` returns 400.
 - The server sets the completion date; the user cannot. Editing a completed item keeps it.
 - Moving an item out of completed erases its rating and completion date.
-- Unknown query parameters are ignored: `?type=book` returns the unfiltered list.
+- Unknown query parameters are ignored: `?title=dune` returns the unfiltered list.
 - A session lasts 7 days and is not extended by use. Logging out ends only the current session.
 
 ## Out of scope
