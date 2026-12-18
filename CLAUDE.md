@@ -55,4 +55,5 @@ Schemas to reuse or extend:
 
 - `PRD.md`: product features, business rules and open questions. Read it before adding or changing API behaviour, validation limits or the data model. If the task depends on an open question, ask the user.
 - `ROADMAP.md`: planned tasks in priority order. Read it when choosing or starting the next task.
+- `docs/openapi.yaml`: OpenAPI description of every endpoint, shown at `/docs`. An endpoint change is unfinished until this file is updated with it.
 - `specs/`: one specification per feature. Read the matching file before building, changing or reviewing that feature.

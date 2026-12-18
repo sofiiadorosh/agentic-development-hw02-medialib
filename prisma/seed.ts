@@ -77,8 +77,8 @@ const prisma = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url }) });
 async function main(): Promise<void> {
   const user = await prisma.user.create({
     data: {
-      email: "demo@example.com",
-      passwordHash: await hash("password123", 10),
+      email: "john@doe.com",
+      passwordHash: await hash("password", 10),
     },
   });
 

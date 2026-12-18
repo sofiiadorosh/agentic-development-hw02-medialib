@@ -37,11 +37,17 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 ## Demo user
 
-| Email              | Password      |
-| ------------------ | ------------- |
-| `demo@example.com` | `password123` |
+| Email          | Password   |
+| -------------- | ---------- |
+| `john@doe.com` | `password` |
 
 The demo user has 44 media items.
+
+## API documentation
+
+With the server running, open `http://localhost:3000/docs`. The page describes every endpoint and can send requests to the server. These requests change the real data in `dev.db`.
+
+The description is in `docs/openapi.yaml`. Restart the server after you edit it.
 
 ## Try it with curl
 
@@ -49,7 +55,7 @@ The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
 
 ```sh
 curl -c cookies.txt -H "Content-Type: application/json" \
-  -d '{"email":"demo@example.com","password":"password123"}' \
+  -d '{"email":"john@doe.com","password":"password"}' \
   http://localhost:3000/auth/login
 ```
 
@@ -69,13 +75,13 @@ In PowerShell, type `curl.exe`, not `curl`: Windows PowerShell can run `Invoke-W
 PowerShell 7.3 or later (one line):
 
 ```powershell
-curl.exe -c cookies.txt -H "Content-Type: application/json" -d '{"email":"demo@example.com","password":"password123"}' http://localhost:3000/auth/login
+curl.exe -c cookies.txt -H "Content-Type: application/json" -d '{"email":"john@doe.com","password":"password"}' http://localhost:3000/auth/login
 ```
 
 Windows PowerShell 5.1 (one line):
 
 ```powershell
-curl.exe --% -c cookies.txt -H "Content-Type: application/json" -d "{\"email\":\"demo@example.com\",\"password\":\"password123\"}" http://localhost:3000/auth/login
+curl.exe --% -c cookies.txt -H "Content-Type: application/json" -d "{\"email\":\"john@doe.com\",\"password\":\"password\"}" http://localhost:3000/auth/login
 ```
 
 The other requests do not change:

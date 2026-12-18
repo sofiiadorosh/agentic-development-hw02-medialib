@@ -14,7 +14,7 @@ Done when:
 - **Accuracy:** the description matches what the API does today, including the edge cases below. It presents that behaviour as fact, with no "unconfirmed" or "may change" notes.
 - **Requests:** every endpoint can be called from the page, including the ones that create, edit and delete. They go to the same server that served the page, so changing `PORT` needs no edit to the description.
 - **Warning:** one short sentence in the page's introduction says that requests run against the real database and that deletion is permanent. Requests are sent without an extra confirmation.
-- **Examples:** every request with a body has an example that can be sent without editing. Login uses the demo user from `README.md`; registration uses a different fictional email. For editing an item, the person enters the item's `id` themselves.
+- **Examples:** every request with a body has an example that can be sent without editing. Login uses the demo user from `README.md`, `john@doe.com` with the password `password`; registration uses a different fictional email. For editing an item, the person enters the item's `id` themselves.
 - **Session:** after registering or logging in from the page, later requests from the page run as that user. After logging out from the page, they no longer do.
 - **Language:** the description is in English.
 - **Upkeep rule:** `CLAUDE.md` says that an endpoint change is unfinished until `docs/openapi.yaml` is updated with it.
@@ -32,6 +32,7 @@ On the page:
 At startup:
 
 - If `docs/openapi.yaml` is missing or cannot be parsed, the server does not start and shows a clear error that names the file.
+- If the file is valid YAML but not an OpenAPI description, for example an empty file, the server starts. The API works and only the page is broken.
 
 The description states these API behaviours explicitly, because a reader would not guess them:
 
